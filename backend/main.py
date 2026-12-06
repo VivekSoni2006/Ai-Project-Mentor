@@ -32,9 +32,14 @@ load_dotenv(dotenv_path=env_path)
 
 app = FastAPI(title="AI Project Mentor API")
 
+allowed_origins = os.getenv(
+    "ALLOWED_ORIGINS",
+    "http://localhost:5174,http://127.0.0.1:5174"
+).split(",")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
