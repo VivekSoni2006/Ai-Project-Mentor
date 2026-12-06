@@ -30,7 +30,7 @@
 </div>
 
 ---
-## Live Link: https://ai-project-mentor-1.onender.com/
+## Live Link: https://ai-project-mentor-1.onrender.com/
 ## 🎯 Who Is This For?
 
 **AI Project Mentor is NOT just for final-year college capstones.** It is built for **anyone with a project idea who needs guidance on where to start and how to finish**:
