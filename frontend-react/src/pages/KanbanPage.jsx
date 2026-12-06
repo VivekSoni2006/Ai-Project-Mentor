@@ -15,6 +15,7 @@ import {
   Check
 } from 'lucide-react';
 
+const API_BASE =import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
 const EMPTY_TASKS = {
   TODO: [],
   IN_PROGRESS: [],
@@ -250,7 +251,7 @@ export default function KanbanPage({ user, activeBlueprint }) {
     if (!effectiveEmail) return;
 
     axios
-      .get(`http://localhost:8000/api/user/history?email=${encodeURIComponent(effectiveEmail)}`)
+      .get(`${API_BASE}/api/user/history?email=${encodeURIComponent(effectiveEmail)}`)
       .then((res) => {
         if (Array.isArray(res.data) && res.data.length > 0) {
           setProjects(res.data);

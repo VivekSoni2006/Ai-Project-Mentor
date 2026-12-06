@@ -18,7 +18,7 @@ import {
   Square
 } from 'lucide-react';
 
-const API_BASE = 'http://127.0.0.1:8000';
+const API_BASE =import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000';
 
 const PERSONAS = [
   { id: 'general', label: 'Lead Mentor', icon: Bot, badge: 'General' },
@@ -583,7 +583,7 @@ STRICT PROJECT LOCK: Answer ONLY for the selected project "${selectedProjName}".
         ? 'Request timed out after 30 seconds. Check that the backend AI service is responsive and try again.'
         : backendDetail
         ? `Backend error: ${backendDetail}`
-        : 'Could not reach the AI Mentor backend (`http://127.0.0.1:8000`). Please verify the FastAPI server is running.';
+        : `Could not reach the AI Mentor backend (${API_BASE}). Please verify the FastAPI server is running.`;
 
       if (activeSessionRef.current === reqSessionId) {
         setMessages((prev) => {

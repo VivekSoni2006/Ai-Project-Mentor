@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { readProjectReferences, formatReferenceCitation } from './ReferencesPage';
 
-const API_BASE = 'http://127.0.0.1:8000';
+const API_BASE =import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000';
 
 const THESIS_SECTIONS = [
   '1. Abstract',
@@ -500,10 +500,10 @@ export default function ThesisDocPage({
       clearTimeout(timeoutId);
       const isAbort = err?.name === 'AbortError';
       setExportError(
-        isAbort
-          ? 'Export timed out after 12 seconds. Verify FastAPI is running on http://127.0.0.1:8000.'
-          : err?.message || 'Could not download file. Verify FastAPI is running on port 8000.'
-      );
+  isAbort
+    ? `Export timed out after 12 seconds. Verify FastAPI is running on ${API_BASE}.`
+    : err?.message || `Could not download file. Verify FastAPI is running on ${API_BASE}.`
+);
     } finally {
       setExportingFormat('');
     }

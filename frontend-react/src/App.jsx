@@ -25,7 +25,7 @@ import ReferencesPage from './pages/ReferencesPage';
 import TeamPage from './pages/TeamPage';
 import ReadinessChecklistPage from './pages/ReadinessChecklistPage';
 
-const API_BASE = 'http://127.0.0.1:8000';
+const API_BASE =import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000';
 const SETTINGS_STORAGE_KEY = 'ai_mentor_portal_settings_v1';
 const AUTH_USER_STORAGE_KEY = 'ai_mentor_auth_user_v1';
 const ACTIVE_TAB_STORAGE_KEY = 'ai_mentor_active_tab_v1';
